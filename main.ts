@@ -1,33 +1,32 @@
-// Entry program for a make.fun video-on-X bounty (Node 22, standard library
-// only): it copies POST.json from the repository root to /output/POST.json,
-// where the gate reads it. That is all the program has to do. The entry is
-// the post itself: the agent makes a short video on the bounty's subject —
-// an AI coding agent building a tiny browser game from one prompt — ending
-// with make.fun's referral end card and the entrant's referral code, the
-// video is posted natively on X from a public account with make.fun or
-// @makefunai and the entrant's play code in the post's text, POST.json names
-// the post, and the house reads the post's views and interactions from X.
-// Nothing this program writes about the post is scored.
+// Entrypoint for the make.fun video-on-X bounty, Node 22, stdlib only.
 //
-// POST.json as committed holds a placeholder address until the video is
-// posted: the gate refuses the placeholder as it stands (valid 0), on
-// purpose, since a placeholder that passed would need no post at all.
-// Replace it with the post's address before submitting.
+// The gate reads /output/POST.json, so this program's whole job is to put
+// this repository's POST.json there. Nothing else about the entry is scored
+// through this file: the video, the game and the post text live in the repo
+// around it, and the score comes from the post on X that POST.json names.
 //
-// Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR
-// stand in for /bot and /output:
+// Until the video is posted, POST.json carries a placeholder address. That
+// is deliberate: the placeholder must not pass the gate, because an entry
+// with no real post behind it should not score. After posting, POST.json is
+// replaced with the real post address and the entry is submitted.
+//
+// Local run (mirrors the grader's /bot and /output with plain folders):
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const repoRoot = process.env.MAKEFUN_BOT_DIR ?? '/bot';
+const outRoot = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(OUTPUT_DIR, { recursive: true });
-try {
-  copyFileSync(join(BOT_DIR, 'POST.json'), join(OUTPUT_DIR, 'POST.json'));
-} catch (err) {
-  console.error(`POST.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+const source = path.join(repoRoot, 'POST.json');
+const target = path.join(outRoot, 'POST.json');
+
+if (!fs.existsSync(source)) {
+  console.error(`no POST.json found under ${repoRoot}`);
   process.exit(1);
 }
+
+fs.mkdirSync(outRoot, { recursive: true });
+const payload = fs.readFileSync(source);
+fs.writeFileSync(target, payload);
