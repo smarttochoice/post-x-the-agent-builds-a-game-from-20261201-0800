@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Neon Breakout — built from one prompt</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b1026; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, 56.25vh); height: min(100vh, 177.78vw); display: block;
+           background: #0b1026; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="540" height="960"></canvas>
+<script src="engine.js"></script>
+<script>
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const g = createGame({ seed: 20261201 });
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    g.update(dt);
+    g.draw(ctx);
+    requestAnimationFrame(loop);
+  }
+  function start() { if (g.state === 'title') g.start(); }
+  function toGameX(clientX) {
+    const r = canvas.getBoundingClientRect();
+    return (clientX - r.left) / r.width * 540;
+  }
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a') g.input.left = true;
+    if (e.key === 'ArrowRight' || e.key === 'd') g.input.right = true;
+    start();
+  });
+  window.addEventListener('keyup', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a') g.input.left = false;
+    if (e.key === 'ArrowRight' || e.key === 'd') g.input.right = false;
+  });
+  canvas.addEventListener('pointerdown', e => { g.input.x = toGameX(e.clientX); start(); });
+  canvas.addEventListener('pointermove', e => { if (e.buttons) g.input.x = toGameX(e.clientX); });
+  canvas.addEventListener('pointerup', () => { g.input.x = null; });
+  // Canvas 2d has no fillCircle: add it, same as the headless renderers.
+  if (!CanvasRenderingContext2D.prototype.fillCircle) {
+    CanvasRenderingContext2D.prototype.fillCircle = function (x, y, r) {
+      this.beginPath(); this.arc(x, y, r, 0, Math.PI * 2); this.fill();
+    };
+  }
+  if (!CanvasRenderingContext2D.prototype.fillTriangle) {
+    CanvasRenderingContext2D.prototype.fillTriangle = function (x1, y1, x2, y2, x3, y3) {
+      this.beginPath(); this.moveTo(x1, y1); this.lineTo(x2, y2); this.lineTo(x3, y3);
+      this.closePath(); this.fill();
+    };
+  }
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>
