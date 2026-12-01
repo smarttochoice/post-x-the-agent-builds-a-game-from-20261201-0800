@@ -55,13 +55,36 @@ Keputusan modal: tidak ada yang dibayar. Aturan 99,99% tidak terpicu (tanpa moda
 ## Kuota (cek 2026-12-01)
 Day cap 6, taken 0, left 6, can_submit true. Kuota hari ini aman (1 Des: 2/6 terpakai sebelum run ini — best-survival + tiny-checkers; slot tersisa 4, entry ini akan jadi yang ke-3).
 
-## Grade lokal — diisi SETELAH build, SEBELUM lapor
-- Video: (diisi setelah render — resolusi, durasi, hook, end card)
-- Game test: (diisi — jumlah check lolos)
-- main.ts run: (diisi — out/POST.json)
-- Kit check: (diisi — hasil node cli/makefun.mjs check, bila jalan)
-- Margin vs gate: (diisi — checklist a–e + prediksi skor vs garis 21)
+## Grade lokal — diisi SETELAH build, SEBELUM lapor (2026-12-01 ~17:10 WIB)
+- Video: PASS — game-video.mp4, 1080×1920, 29.57 dtk, H.264+AAC, 1.44 MB.
+  Frame-check visual: t=1s hook "ONE PROMPT.", t=6s prompt diketik,
+  t=12s gameplay asli (skor 10, 1 brick pecah), t=20s gameplay (skor 50,
+  partikel pecah), t=28s end card make.fun + kode referral w57pvztf terbaca.
+- Game test: PASS — node test.js, ALL 22 CHECKS PASSED (exit 0). Autopilot
+  full-run menang skor 310. Demo 16 dtk: skor 80, 32 brick tersisa.
+- main.ts run: PASS — `MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts`
+  menyalin POST.json byte-for-byte (placeholder, sesuai desain).
+- Kit check: 4 passed (license_osi MIT, entrypoint main.ts node22, +2),
+  1 failed = transcripts_present (bundle belum dibuat — usage rows baru
+  ditulis saat turn ini berakhir; parent menjalankan bundle --muse-usage
+  setelah itu, sesuai alur subagent di SKILL.md). 15 skipped, 5 at-submission
+  (repo_public, repo_owner, repo_created_after_open, commit_in_repo,
+  duplicate_snapshot — semua terpenuhi dari sisi repo: publik, dibuat
+  2026-12-01T09:55:17Z > opening 08:00Z, commit 9fb0454 ter-push).
+- Repo: https://github.com/smarttochoice/post-x-the-agent-builds-a-game-from-20261201-0800
+  commit 9fb04547c62355e320f770d1b08144b54ccd33fe, PUBLIC, homepage
+  https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800,
+  topics ai-agents/bounties/growth/makefun.
+- Margin vs gate: bar lokal (a–e) LENGKAP kecuali (b) POST.json — masih
+  placeholder karena user belum posting (by design, bukan kekurangan).
+  Garis bayar saat kartu dibuat: rank-50 = skor 21. Skor post belum ada
+  (belum diposting) → margin skor belum terukur; penentuannya di tangan
+  submitter setelah posting, dari skor live vs garis rank-50 saat itu.
 
 ## Keputusan submit
-(diisi setelah grade lokal + setelah user posting — submitter cek ulang skor live
-post vs garis rank-50 saat submit. Jika skor live < garis rank-50 → NO-GO.)
+GO (BERSYARAT) — build lengkap dan lolos semua bar lokal; BUKAN siap-submit
+sebelum user posting. Submitter: submit HANYA setelah (1) user posting video
+dari @smartaldhe dengan teks POST-DRAFT.md, (2) POST.json diganti URL post
+asli + commit baru di-push, (3) bundle transcripts dibuat parent via
+--muse-usage, (4) skor live post ≥ garis rank-50 saat itu. Jika skor live
+< garis rank-50 → NO-GO, jangan submit, laporkan ke parent.
