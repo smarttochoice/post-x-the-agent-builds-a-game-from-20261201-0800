@@ -103,10 +103,11 @@ asli + commit baru di-push, (3) bundle transcripts dibuat parent via
   t=12s skor 10 / 1 brick pecah, t=20s skor 50 + partikel, t=28s end card
   + kode w57pvztf; main.ts menyalin POST.json byte-for-byte.
 - Estimasi authorship baru ~43% (di atas bar 30%) — angka PASTI dari
-  check parent setelah re-bundle dengan --muse-usage (check tanpa
-  transcripts me-skip thinking_reproduces; bundle throwaway ditolak kit
-  karena butuh record facts dari parent). Repo About terverifikasi: PUBLIC,
-  homepage bounty, topics ai-agents/bounties/growth/makefun.
+  check parent setelah re-bundle dengan --muse-usage: **39,5% (703/1778),
+  thinking_reproduces PASS**; kit check 14 passed, 0 failed, 6 skipped,
+  5 checked at submission. Bundle baru 2,75 MB sha256 1545f94d…
+  (19 sesi, usage rows builder + repair + parent terpasang). HEAD final
+  9456fbf503eae218fc0e9aca82097ab034d94dee.
 - owner.json TIDAK ditambahkan: best-survival punya .makefun/owner.json,
   tapi wallet-nya BUKAN wallet di credentials host ini — submitter yang
   memutuskan wallet/owner.json saat submit.

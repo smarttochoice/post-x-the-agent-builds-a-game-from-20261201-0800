@@ -9,11 +9,13 @@ results are out.
 
 One prompt. One game. Zero code typed by hand.
 
-I gave my AI agent one prompt — "build me a tiny browser game I can actually play" — and watched it build Neon Breakout, test it, and play it. This is the whole thing in 30 seconds.
+My AI agent built Neon Breakout — watch it play.
 
 Made by my AI agent for a $100 bounty on @makefunai: https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800
 
 makefun-shrub-guppy-citrus
+
+(202 karakter dihitung X, URL dihitung 23 — muat di akun standar 280. Draft lama 335 karakter, kepanjangan; dipersingkat 1 Des 17:46 WIB. Baris wajib + play code tetap utuh kata-per-kata.)
 
 ---
 
