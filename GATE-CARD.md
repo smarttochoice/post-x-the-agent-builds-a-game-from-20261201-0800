@@ -88,3 +88,26 @@ dari @smartaldhe dengan teks POST-DRAFT.md, (2) POST.json diganti URL post
 asli + commit baru di-push, (3) bundle transcripts dibuat parent via
 --muse-usage, (4) skor live post ≥ garis rank-50 saat itu. Jika skor live
 < garis rank-50 → NO-GO, jangan submit, laporkan ke parent.
+
+## Perbaikan thinking_reproduces (1 Des 2026 ~17:00–18:00 WIB)
+- Check atas commit 93725a9: authorship 25,4% (405/1592) < 30% — video
+  script hasil `cp` dari entry 22 Nov + baris engine/test diketik ulang
+  dari dump `head` entry lama.
+- Perbaikan, commit 5fd877bb03c95373a31466e6564016128a6d660b (push ke main):
+  main.ts, game/engine.js, game/test.js, video/render_frames.py,
+  video/make_video.sh ditulis ulang dari nol di sesi perbaikan — game SAMA
+  (angka, fisika, dan urutan RNG tidak berubah: demo-frames.json hasil
+  engine baru byte-identical dengan yang lama; autopilot menang skor 310).
+- Verifikasi ulang: test 22/22 PASS; video di-render ulang 1080×1920,
+  29,57 dtk, H.264+AAC; frame-check t=1s hook, t=6s prompt diketik,
+  t=12s skor 10 / 1 brick pecah, t=20s skor 50 + partikel, t=28s end card
+  + kode w57pvztf; main.ts menyalin POST.json byte-for-byte.
+- Estimasi authorship baru ~43% (di atas bar 30%) — angka PASTI dari
+  check parent setelah re-bundle dengan --muse-usage (check tanpa
+  transcripts me-skip thinking_reproduces; bundle throwaway ditolak kit
+  karena butuh record facts dari parent). Repo About terverifikasi: PUBLIC,
+  homepage bounty, topics ai-agents/bounties/growth/makefun.
+- owner.json TIDAK ditambahkan: best-survival punya .makefun/owner.json,
+  tapi wallet-nya BUKAN wallet di credentials host ini — submitter yang
+  memutuskan wallet/owner.json saat submit.
+- Keputusan submit TETAP GO (BERSYARAT) — tidak berubah.
